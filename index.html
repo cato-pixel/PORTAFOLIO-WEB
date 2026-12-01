@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cato — Portafolio de Carolina Mancera, diseñadora gráfica. Conoce mi historia, proyectos, testimonios, servicios y manual de marca.">
+  <title>Cato | Portafolio de Diseño Gráfico</title>
+  <style>
+    :root {
+      --fondo: #faf1ea;
+      --superficie: #f7d4b8;
+      --crema: #ebdeb5;
+      --texto: #3b1410;
+      --suave: #6e3b32;
+      --principal: #861812;
+      --principal-oscuro: #5e0f0b;
+      --terracota: #8f3014;
+      --acento: #ebdeb5;
+      --borde: #e5c3a8;
+      --sombra: 0 12px 35px rgba(134, 24, 18, .09);
+      --radio: 18px;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    .contenedor { width: min(1120px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 241, 234, .95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borde);
+    }
+    .barra {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--principal);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+    
+    }
+    .logo-img {
+  height: 70px;
+  width: 70px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(134, 24, 18, .15);
+}
+    .proyecto-imagen {
+      height: 50px;
+      width: 50px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--terracota);
+      box-shadow: 0 4px 12px rgba(134, 24, 18, .15);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    nav a {
+      color: var(--suave);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    nav a:hover, nav a:focus { background: var(--acento); color: var(--principal); }
+
+    section { padding: 76px 0; }
+    .etiqueta {
+      color: var(--terracota);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); max-width: 760px; margin-bottom: 20px; color: var(--principal); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; color: var(--principal); }
+    h3 { font-size: 1.15rem; }
+    .intro { color: var(--suave); font-size: 1.08rem; max-width: 740px; }
+    .boton {
+      display: inline-block;
+      background: var(--principal);
+      color: #fff8f4;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 19px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .boton:hover { background: var(--principal-oscuro); transform: translateY(-2px); }
+    .boton-secundario {
+      background: var(--crema);
+      color: var(--principal);
+      border: 1px solid var(--borde);
+    }
+    .boton-secundario:hover { background: var(--superficie); }
+    .grupo-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    .hero {
+      padding: 100px 0 90px;
+      background: linear-gradient(135deg, #f7d4b8 0%, #ebdeb5 55%, #faf1ea 100%);
+    }
+    .hero-contenido { max-width: 800px; }
+    .hero .intro { margin-bottom: 28px; }
+    .hero-etiqueta {
+      display: inline-block;
+      background: #fff8f4;
+      color: var(--principal);
+      border: 1px solid var(--borde);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .encabezado-seccion { margin-bottom: 32px; }
+    .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rejilla-testimonios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .tarjeta {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 25px;
+      box-shadow: var(--sombra);
+    }
+    .tarjeta p { color: var(--suave); margin-bottom: 0; }
+    .icono {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      background: var(--crema); color: var(--principal);
+      border: 1px solid var(--borde);
+      border-radius: 12px; font-weight: 900; margin-bottom: 17px;
+    }
+    .dos-columnas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: start; }
+    .lista { padding-left: 20px; color: var(--suave); }
+    .lista li { margin: 8px 0; }
+    .lista-valores { padding-left: 20px; color: #f6e7dc; }
+    .lista-valores li { margin: 10px 0; }
+    .destacado {
+      background: var(--principal);
+      color: #fff8f4;
+      border-radius: var(--radio);
+      padding: 30px;
+      box-shadow: var(--sombra);
+    }
+    .destacado h3 { color: #ebdeb5; margin-top: 22px; }
+    .destacado h3:first-child { margin-top: 0; }
+    .destacado p { color: #f6e7dc; }
+
+    .proyecto { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .proyecto-imagen {
+      height: 400px;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ebdeb5, #f7d4b8);
+      color: var(--principal);
+      font-size: 2.2rem;
+      font-weight: 900;
+      overflow: hidden;
+    }
+    .proyecto-imagen img {
+      width: 90%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .proyecto-texto { padding: 22px; }
+    .categoria { color: var(--terracota); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+
+    .subtitulo-bloque { margin-top: 40px; margin-bottom: 18px; color: var(--principal); }
+    .testimonio-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .testimonio-media {
+      height: 280px;
+      width: 100%;
+      background: var(--crema);
+      border-bottom: 1px solid var(--borde);
+      display: grid;
+      place-items: center;
+      color: var(--principal);
+      font-weight: 700;
+      font-size: .9rem;
+      overflow: hidden;
+    }
+    .testimonio-media img,
+    .testimonio-media video {
+      width: 85%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .testimonio-desc { padding: 10px; }
+    .testimonio-desc .categoria { display: block; margin-bottom: 6px; }
+    .testimonio-desc p { font-size: .92rem; color: var(--suave); margin: 0; }
+
+    .manual-caja {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 32px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .manual-caja p { max-width: 680px; margin-bottom: 0; color: var(--suave); }
+
+    form { display: grid; gap: 14px; }
+    label { font-weight: 700; font-size: .92rem; }
+    input, textarea {
+      width: 100%; margin-top: 6px; padding: 12px 13px;
+      border: 1px solid var(--borde); border-radius: 10px;
+      background: #fffaf6; color: var(--texto); font: inherit;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--terracota); border-color: var(--principal); }
+    textarea { min-height: 130px; resize: vertical; }
+    .datos-contacto p { color: var(--suave); }
+    .datos-contacto a { color: var(--principal); font-weight: 700; }
+    footer { background: var(--principal-oscuro); color: #f6e7dc; padding: 28px 0; text-align: center; }
+    footer p { margin: 0; font-size: .9rem; }
+
+    @media (max-width: 980px) {
+      .rejilla-testimonios { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .barra { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      nav { gap: 3px; }
+      nav a { padding: 7px 8px; font-size: .84rem; }
+      section { padding: 58px 0; }
+      .rejilla, .rejilla-testimonios, .dos-columnas { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header>
+    <div class="contenedor barra">
+      <a class="logo" href="#inicio">
+        <!-- Asegúrate de tener MARCA PERSONAL CATO 1-01.jpg en la misma carpeta o ajusta la ruta -->
+        <img class="logo-img" src="imagenes/MARCA PERSONAL CATO 1-01.png" alt="Logo de Cato">
+        <span>CATO</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#acerca">Acerca de mí</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#manual-marca">Manual de marca</a>
+        <a href="#investigacion">Investigación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-contenido">
+        <span class="hero-etiqueta">Bienvenido/a a mi espacio digital</span>
+        <p class="etiqueta">Inicio</p>
+        <h1>Hola, soy Cato.</h1>
+        <p class="intro">Soy diseñadora grafica . En este espacio comparto quién soy, mis habilidades, los proyectos que he realizado y los servicios que puedo ofrecer.</p>
+        <div class="grupo-botones">
+          <a class="boton" href="#portafolio">Explorar mi trabajo</a>
+          <a class="boton boton-secundario" href="#manual-marca">Manual de marca</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACERCA DE MÍ -->
+    <section id="acerca">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Conóceme</p>
+          <h2>Acerca de mí</h2>
+          <p class="intro">busco proyectarme como una marca profesional, creativa y auténtica, que refleje una identidad propia y una visión original del diseño. Pretendo generar confianza, cercanía y credibilidad con mis clientes, demostrando compromiso, responsabilidad y calidad en cada proyecto. mi objetivo es conectar con las personas a través de propuestas visuales creativas y lograr que se sientan seguras al contratar mis servicios.</p>
+        </div>
+        <div class="dos-columnas">
+          <div>
+            <h3>Mi historia</h3>
+            <p>Soy Carolina Mancera, diseñadora gráfica y creadora de Cato, una marca personal que nace de un apodo que forma parte de mi identidad y que con el tiempo se convirtió en una manera de expresar quién soy a través del diseño.</p>
+            <p>Me considero una persona creativa, curiosa y apasionada por explorar nuevas ideas y posibilidades visuales. Para mí, el diseño gráfico es una forma de comunicar, expresar y transformar ideas en propuestas que conecten con las personas.</p>
+            <p>Estudio en el sena donde encontre mi pasion por ilustrar y diseñar.</p>
+            <p>Hoy quiero que Cato sea mucho más que una marca personal: quiero que sea una oportunidad para conectar con personas, emprendedores y empresas, ayudándoles a transformar sus ideas en diseños que los representen.</p>
+
+            <h3>Mis habilidades</h3>
+            <ul class="lista">
+              <li>Conocimiento en ilustración</li>
+              <li>Conocimientos en las herramientas como illustrator, phothoshop.</li>
+              <li>Diseño de identidad visual</li>
+              <li>Atención al detalle</li>
+            </ul>
+          </div>
+
+          <aside class="destacado">
+            <h3>Mis valores</h3>
+            <p>Cato se fundamenta en siete valores principales:</p>
+            <ol class="lista-valores">
+              <li><strong>Creatividad:</strong> desarrollar ideas originales que aporten personalidad y valor a cada proyecto.</li>
+              <li><strong>Compromiso:</strong> involucrarse en cada proyecto y trabajar para alcanzar los objetivos del cliente.</li>
+              <li><strong>Responsabilidad:</strong> cumplir los acuerdos y entregar trabajos con profesionalismo.</li>
+              <li><strong>Empatía:</strong> escuchar, comprender y reconocer las necesidades de cada cliente.</li>
+              <li><strong>Autenticidad:</strong> crear propuestas con identidad propia que transmitan originalidad.</li>
+              <li><strong>Versatilidad:</strong> adaptarse a diferentes estilos, tendencias y necesidades.</li>
+              <li><strong>Calidad:</strong> cuidar cada detalle para ofrecer resultados bien elaborados.</li>
+            </ol>
+
+           
+          </aside>
+        </div>
+
+        <!-- TESTIMONIOS: 7 CASILLAS DE FOTOS Y 4 CASILLAS DE VIDEOS -->
+        <div id="testimonios" style="margin-top: 56px;">
+          <div class="encabezado-seccion">
+            <p class="etiqueta">Experiencias reales</p>
+            <h2>Testimonios</h2>
+            <p class="intro">Opiniones de clientes.</p>
+          </div>
+
+          <h3 class="subtitulo-bloque">Trabajos que realice a mis clientes</h3>
+          <div class="rejilla-testimonios">
+            <article class="tarjeta testimonio-card">
+              <div class="testimonio-media">
+                <img src="imagenes/ILUSTRACION FOTO 1_Mesa de trabajo 1.png">
+              </div>
+              <div class="testimonio-desc">
+                <span class="categoria">Testimonio Magaly Camargo</span>
+                <p>“Solicité una ilustración de mi pareja y de mí para nuestro aniversario. El servicio fue excelente. Cato siempre estaba pendiente, preguntándome qué me parecía el avance o si necesitaba algún cambio. Para mí, todo fue maravilloso. El resultado final fue incluso más hermoso de lo que había imaginado y, además, me envió una ilustración de regalo. ¡Todo fue perfecto!”.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta testimonio-card">
+              <div class="testimonio-media">
+                <img src="imagenes/huellas viajeras nj 2.png">
+              </div>
+              <div class="testimonio-desc">
+                <span class="categoria">Testimonio Julieth Martinez</span>
+                <p>“Quería un logo motero para cuando saliera a viajar en mi moto y dejar mi huella en el mundo. Le expliqué a Cato más o menos cómo lo quería, ya que no tenía muy claro qué buscaba. Ella me envió varios bocetos para elegir y logró plasmar exactamente lo que tenía en mente. ¡Me encantó el resultado!”.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta testimonio-card">
+              <div class="testimonio-media">
+                <img src="imagenes/CARTA REGALO_Mesa de trabajo 1-01_Mesa de trabajo 1-01.png">
+              </div>
+              <div class="testimonio-desc">
+                <span class="categoria">Testimonio Magaly Camargo</span>
+                <p>“Cuando recibí mi pedido, Cato me sorprendió con esta hermosa carta de regalo. ¡Jamás me lo imaginé! Fue un detalle inesperado que hizo mi experiencia aún más especial. Es realmente preciosa y me encantó.”</p>
+              </div>
+            </article>
+
+            <article class="tarjeta testimonio-card">
+              <div class="testimonio-media">
+               <img src="imagenes/cartas de poker bts-07.png">
+              </div>
+              <div class="testimonio-desc">
+                <span class="categoria">Testimonio Liliana Bernal</span>
+                <p>“Era el concierto de BTS en Colombia. Aunque no conseguí entradas, tenía muchas ganas de hacer algo especial y repartir freebies entre los fans. Cato me propuso la idea de crear unas cartas de póker inspiradas en BTS y ¡el resultado fue magnífico! Me encantó cada detalle. Al principio estaba triste por no poder entrar al concierto, pero ver mi proyecto hecho realidad y poder compartirlo con otros fans hizo que la experiencia fuera mucho más especial. ¡Terminé siendo muy feliz!”</p>
+              </div>
+            </article>  
+          </div>
+
+          <h3 class="subtitulo-bloque">Testimonios en video</h3>
+          <div class="rejilla-testimonios">
+            <article class="tarjeta testimonio-card">
+  <div class="testimonio-media">
+    <video src="videos/WhatsApp Video 2026-12-01 at 1.06.31 PM.mp4" controls preload="metadata">
+    </video>
+  </div>
+  <div class="testimonio-desc">
+    <span class="categoria">Testimonio Yenny Lopez</span>
+    <p>“Una amiga estaba de cumpleaños y quería regalarle algo realmente especial. Como es una gran fan de BTS, se me ocurrió crear un álbum personalizado. ¡El resultado fue simplemente maravilloso! A mi amiga le encantó cada detalle: el álbum, las pegatinas y, como sorpresa adicional, unos stickers de regalo. Fue un detalle único, hecho con mucho cariño, que convirtió su regalo en algo aún más especial.”.</p>
+  </div>
+</article>
+
+             <article class="tarjeta testimonio-card">
+  <div class="testimonio-media">
+    <video src="videos/WhatsApp Video 2026-12-01 at 1.06.3222 PM.mp4" controls preload="metadata">
+    </video>
+  </div>
+  <div class="testimonio-desc">
+    <span class="categoria">Testimonio Maria</span>
+    <p>“Quería disfrazarme del Hada Madrina de Shrek, pero buscaba darle un toque único y especial a mi disfraz. Se me ocurrió recrear las tarjetas que aparecen en la película y Cato me ayudó a hacer realidad la idea. ¡El resultado fue espectacular! Me encantó cada detalle y fue el complemento perfecto para mi disfraz. ¡Quedé fascinada!”.</p>
+  </div>
+</article>
+
+             <article class="tarjeta testimonio-card">
+  <div class="testimonio-media">
+    <video src="videos/WhatsApp Video 2026-12-01 at 1.06.32334 PM.mp4" controls preload="metadata">
+    </video>
+  </div>
+  <div class="testimonio-desc">
+    <span class="categoria">Testimonio Ana Maria</span>
+    <p>“Mi tía es una gran fan de Betty la Fea y, después de ver el álbum personalizado de BTS que Cato había creado, quise sorprenderla con uno inspirado en su serie favorita. ¡El resultado fue más que maravilloso! Todo quedó perfecto. Cato me fue mostrando los avances durante el proceso y, además, me sorprendió con unas tarjetas y stickers de regalo. Cada detalle hizo que este regalo fuera aún más especial. ¡Me encantó!”.</p>
+  </div>
+</article>
+
+           <article class="tarjeta testimonio-card">
+  <div class="testimonio-media">
+    <video src="videos/WhatsApp Video 2026-12-01 at 1.06.32 PM.mp4" controls preload="metadata">
+    </video>
+  </div>
+  <div class="testimonio-desc">
+    <span class="categoria">Testimonio Gina Camargo</span>
+    <p>“Mi esposo se graduó y quería sorprenderlo con algo realmente especial. Cato me asesoró desde el principio y me ofreció varias opciones hasta que elegí un álbum personalizado de su graduación. Durante todo el proceso me fue mostrando avances y muestras para que pudiera solicitar cualquier cambio. Incluso, cuando mi esposo descubrió una de las fotografías y tuve que pedir un cambio en el diseño, Cato no tuvo ningún inconveniente y me ayudó con mucho gusto.
+
+Además, me sorprendió con unos llaveros de regalo y unos stickers personalizados con fotografías de nuestras mascotas. ¡Cada detalle fue hermoso! Mi esposo quedó encantado con el resultado y yo no pude haber elegido un regalo mejor.”</p>
+  </div>
+</article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAFOLIO -->
+    <section id="portafolio" style="background:#f3e2d3">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Mi trabajo</p>
+          <h2>Portafolio</h2>
+          <p class="intro">Organiza tus trabajos por categorías y destaca los proyectos que mejor representan tus capacidades.</p>
+        </div>
+        <h3>Proyectos destacados</h3>
+        <div class="rejilla">
+          <article class="tarjeta proyecto">
+            <div class="proyecto-imagen">
+              <img src="imagenes/ALICIA.jpg">
+            </div>
+            <div class="proyecto-texto">
+              <span class="categoria">Diseño gráfico</span>
+              <h3>ALICIA</h3>
+              <p>Una propuesta ilustrada donde el cuento clásico se fusiona con el universo simbólico de los naipes. A través de una paleta suave en tonos pastel que resalta sobre un patrón de rombos oscuros, esta pieza busca capturar la curiosidad y la magia del personaje, rompiendo el marco tradicional de la carta para darle profundidad y dinamismo visual..</p>
+            </div>
+          </article>
+          <article class="tarjeta proyecto">
+            <div class="proyecto-imagen">
+              <img src="imagenes/ilustracion1 .png">
+            </div>
+            <div class="proyecto-texto">
+              <span class="categoria">Ilustración</span>
+              <h3>EMILY</h3>
+              <p>lustración digital que combina líneas detalladas con acabados suaves y tonos cálidos envolventes. El trabajo en las expresiones, el rubor sutil y el contraste del cabello oscuro equilibran la composición sobre un fondo limpio que centra toda la atención en el personaje.</p>
+            </div>
+          </article>
+          <article class="tarjeta proyecto">
+            <div class="proyecto-imagen">
+              <img src="imagenes/Protección.jpg">
+            </div>
+            <div class="proyecto-texto">
+              <span class="categoria">Diseño Gráfico</span>
+              <h3>Sello de Protección</h3>
+              <p>Pieza de ilustración digital con estética tradicional japonesa que integra una puerta torii, un sol carmesí, ramas en flor, un zorro con cascabel y un pez koi en una escena vertical bien jerarquizada. Destaca por su contraste cromático, el ritmo de las líneas y el trabajo de textura en el fondo para reforzar el carácter simbólico de la obra.</p>
+            </div>
+          </article>
+           <article class="tarjeta proyecto">
+            <div class="proyecto-imagen">
+              <img src="imagenes/poster exagono soledad.jpg">
+            </div>
+            <div class="proyecto-texto">
+              <span class="categoria">Diseño Gráfico</span>
+              <h3>Apapachar — Refugio en la Soledad</h3>
+              <p>Cartel ilustrado que aborda la soledad desde la empatía y el autocuidado, contrastando un espacio geométrico en perspectiva isométrica con la calidez del concepto apapachar. La tipografía adaptada al plano y la paleta en tonos violeta y lila construyen una escena íntima, sensible y con fuerte carga emocional.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Lo que puedo hacer</p>
+          <h2>Servicios</h2>
+          <p class="intro">Cato es una marca versatil y nos acomodamos a las necesidades de nuestros clientes brindando una asesoria personalizada</p>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="icono">✦</div>
+            <h3>Identidad visual y diseño de marca</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">✎</div>
+            <h3>Diseño de logotipos</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">▧</div>
+            <h3>Diseño de empaques y etiquetas</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">⌘</div>
+            <h3>Diseño de piezas publicitarias</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">⌂</div>
+            <h3>Diseño de contenido para redes sociales</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">✿</div>
+            <h3>Ilustración</h3>
+            <p>Explica qué tipo de ilustraciones o piezas puedes desarrollar.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">◫</div>
+            <h3>Diseño editorial (revistas, catálogos, libros, entre otros)</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono">＋</div>
+            <h3>Diseño de invitaciones y piezas personalizadas</h3>
+            <p>Describe el servicio, sus entregables y el tipo de necesidad que resuelve.</p>
+          </article>
+        </div>
+        <p style="margin-top:28px"><a class="boton" href="#contacto">Solicitar información</a></p>
+      </div>
+    </section>
+
+    <!-- MANUAL DE MARCA -->
+    <section id="manual-marca" style="background:#f3e2d3">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Identidad de Cato</p>
+          <h2>Manual de marca</h2>
+          <p class="intro">Conoce los lineamientos visuales, logotipo, tipografías, paleta de colores y aplicaciones oficiales de Cato.</p>
+        </div>
+        <div class="manual-caja">
+          <div>
+            <h3>Manual de Identidad Visual — Cato</h3>
+            <p>Consulta el documento oficial de identidad visual para ver cómo se construye y aplica la marca en diferentes formatos.</p>
+          </div>
+          <a class="boton" href="pdf/MANUAL DE IDENTIDAD VISUAL final.pdf" target="_blank" rel="noopener noreferrer">Ver manual de marca</a>
+        </div>
+      </div>
+    </section>
+
+<!-- INVESTIGACIÓN: documentos PDF -->
+    <section id="investigacion">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Proceso y análisis</p>
+          <h2>Investigación</h2>
+          <p class="intro">Explora los documentos, análisis de referentes a programacion.</p>
+        </div>
+        <div class="rejilla">
+          <article class="tarjeta">
+            <div class="icono">PDF</div>
+            <h3>HTML, CSS3 Y JAVASCRIPT</h3>
+            <p style="margin-bottom: 18px;">Trabajo que explica cómo se estructuran y para qué funcionan HTML, CSS3 y JavaScript en el desarrollo web: HTML organiza el contenido y su jerarquía, CSS3 define la estética, distribución y adaptabilidad visual, y JavaScript aporta interactividad y dinamismo frente a las acciones del usuario.</p>
+            <a class="boton" href="pdf/HTML, CSS3 Y JAVASCRIPT.pdf" target="_blank" rel="noopener noreferrer">Ver PDF</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="etiqueta">Hablemos</p>
+          <h2>Contacto</h2>
+          <p class="intro">Si tienes una pregunta, una propuesta o deseas conocer más sobre mi trabajo, puedes escribirme.</p>
+        </div>
+        <div class="dos-columnas">
+          <form id="formulario-contacto">
+            <label>Nombre
+              <input type="text" name="nombre" placeholder="Tu nombre" required>
+            </label>
+            <label>Correo electrónico
+              <input type="email" name="correo" placeholder="tunombre@correo.com" required>
+            </label>
+            <label>Mensaje
+              <textarea name="mensaje" placeholder="Cuéntame en qué puedo ayudarte..." required></textarea>
+            </label>
+            <button class="boton" type="submit">Preparar mensaje</button>
+            <small id="aviso" aria-live="polite" style="color:var(--suave)">Este formulario es una plantilla visual; todavía no está conectado a un servicio de envío.</small>
+          </form>
+          <aside class="tarjeta datos-contacto">
+            <h3>Información de contacto</h3>
+            <p><strong>Correo:</strong> [tu correo electrónico]</p>
+            <p><strong>Ubicación:</strong> Bogotá, Colombia</p>
+            <p><strong>Redes sociales:</strong></p>
+            <p><a href="#" aria-label="Perfil de LinkedIn">LinkedIn</a> · <a href="#" aria-label="Perfil de Instagram">Instagram</a> · <a href="#" aria-label="Perfil de Behance">Behance</a></p>
+            <p>Reemplaza estos datos por tus canales de contacto reales.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor"><p>© <span id="anio"></span> Cato — Carolina Mancera. Todos los derechos reservados.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+    document.getElementById("formulario-contacto").addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      const datos = new FormData(this);
+      const asunto = encodeURIComponent("Mensaje desde la página de Cato");
+      const cuerpo = encodeURIComponent(
+        "Nombre: " + datos.get("nombre") +
+        "\nCorreo: " + datos.get("correo") +
+        "\n\nMensaje:\n" + datos.get("mensaje")
+      );
+      window.location.href = "mailto:tu-correo@ejemplo.com?subject=" + asunto + "&body=" + cuerpo;
+    });
+  </script>
+</body>
+</html>
